@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>观山太保 · 制片工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Signature Gemini Ethereal Aurora Glow -->
+  <div class="gemini-aurora" aria-hidden="true"></div>
+  <div class="app-shell">
+    <!-- ==================== LEFT STUDIO SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-spark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C12.6 7.4 16.6 11.4 22 12C16.6 12.6 12.6 16.6 12 22C11.4 16.6 7.4 12.6 2 12C7.4 11.4 11.4 7.4 12 2Z" fill="url(#sparkGrad)"/>
+              <defs>
+                <linearGradient id="sparkGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#4285F4"/><stop offset="0.5" stop-color="#8B7BFF"/><stop offset="1" stop-color="#34A853"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">观山太保</span>
+            <span class="brand-sub">Studio</span>
+          </div>
+        </div>
+
+        <button id="syncStatusBtn" class="sync-chip" title="点击立即从云端同步">
+          <span class="sync-dot"></span>
+          <span id="syncStatusText">连接云端...</span>
+        </button>
+
+        <button id="openAddModalBtn" class="btn-sidebar-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          新增剧目
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <!-- Primary Workspace Modules -->
+        <div class="nav-group">
+          <div class="nav-group-label">工作区</div>
+          <nav class="side-nav" id="mainNav">
+            <button class="side-item active" data-module="catalog">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span>IP 文稿库</span>
+              <span class="side-count" id="navTotalCount">10</span>
+            </button>
+            <button class="side-item" data-module="board">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/></svg>
+              <span>下周排期看板</span>
+              <span class="side-count" id="navAssignedCount">0</span>
+            </button>
+            <button class="side-item" data-module="team">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>人员派单</span>
+              <span class="side-count">5</span>
+            </button>
+            <button class="side-item" data-module="delivery">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              <span>交付面板</span>
+              <span class="side-count" id="navDeliveryCount">1</span>
+            </button>
+            <button class="side-item" data-module="weekly">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span>上周产量复盘</span>
+              <span class="side-count">84+</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Business Lines Tree -->
+        <div class="nav-group">
+          <div class="nav-group-label">业务线</div>
+          <div class="biz-tree" id="bizPills"></div>
+        </div>
+      </div>
+
+      <!-- Account Bar -->
+      <div class="sidebar-account" id="sidebarAccount"></div>
+
+      <!-- Sidebar Footer Utilities -->
+      <div class="sidebar-footer">
+        <button id="exportBackupBtn" class="foot-btn" title="导出本地 JSON 备份">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          备份
+        </button>
+        <button id="importBackupBtn" class="foot-btn" title="从 JSON 备份恢复">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          恢复
+        </button>
+        <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden" />
+        <button id="themeToggle" class="foot-btn icon-only" title="切换暗夜/明亮模式" aria-label="切换主题">
+          <svg class="sun-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="moon-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="main-wrap">
+      <!-- Single Ultra-Clean Top Utility Bar -->
+      <header class="workspace-bar">
+        <div class="bar-left">
+          <h1 class="page-heading" id="pageHeading">IP 文稿库</h1>
+          <span class="page-meta" id="pageMeta">10 部全长篇 · 全员 90% 分成 · 0 撞车</span>
+        </div>
+
+        <div class="bar-right">
+          <div class="search-wrap">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"/><path d="M20 20L16.65 16.65"/>
+            </svg>
+            <input id="searchInput" type="text" placeholder="搜书名、ID、负责人..." autocomplete="off" />
+            <kbd class="search-kbd">/</kbd>
+          </div>
+
+          <button id="starFilterBtn" class="bar-pill" title="只看已标星意向剧目">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            <span id="starCount">0</span>
+          </button>
+
+          <!-- Custom Dark Popover Sort (Replaces Ugly Native Select!) -->
+          <div class="custom-dropdown" id="sortDropdown">
+            <button class="bar-pill dropdown-trigger" id="sortTrigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M7 12h10M11 18h2"/></svg>
+              <span id="sortLabel">推荐序</span>
+              <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="dropdown-menu hidden" id="sortMenu" role="listbox">
+              <button class="dropdown-item active" data-sort="default">推荐上马序</button>
+              <button class="dropdown-item" data-sort="words-asc">字数由短到长（最快改）</button>
+              <button class="dropdown-item" data-sort="words-desc">字数由长到短（超长尾）</button>
+            </div>
+          </div>
+
+          <div class="segmented" role="group" aria-label="视图切换">
+            <button class="seg-btn active" data-view="grid" title="卡片视图">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+            </button>
+            <button class="seg-btn" data-view="table" title="表格视图">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace-content">
+        <!-- ==================== MODULE 1: IP CATALOG ==================== -->
+        <div id="moduleCatalog">
+          <!-- Single Compact Filter Strip -->
+          <div class="compact-filter-bar">
+            <div class="track-tabs" id="trackTabs">
+              <button class="track-tab active" data-track="all">全部 <span class="cnt">10</span></button>
+              <button class="track-tab" data-track="family"><span class="dot dot-rose"></span>AI仿真人 · 家长里短 / 离婚 / 宅斗 <span class="cnt">3</span></button>
+              <button class="track-tab" data-track="era"><span class="dot dot-amber"></span>AI仿真人 · 年代空间 / 赶山打猎 <span class="cnt">4</span></button>
+              <button class="track-tab" data-track="3d"><span class="dot dot-cyan"></span>3D 漫剧 · 历史 / 玄幻 <span class="cnt">3</span></button>
+            </div>
+            <div class="tag-scroll" id="tagPills"></div>
+          </div>
+
+          <section id="gridView" class="card-grid" aria-live="polite"></section>
+
+          <section id="tableView" class="ops-table-wrap hidden" aria-live="polite">
+            <div class="ops-table-bar">
+              <span>运营速查表 · 点击行打开详情或直接下载 Word</span>
+              <button id="exportStarBtn" class="btn-ghost-sm">复制片单发群</button>
+            </div>
+            <div class="table-scroll">
+              <table class="ops-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>剧名 / 业务线</th>
+                    <th>负责人 · 阶段</th>
+                    <th>交付链接</th>
+                    <th>版权 ID</th>
+                    <th>体量</th>
+                    <th style="text-align:right">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <div id="emptyState" class="empty-state hidden">
+            <p>当前筛选下暂无剧目</p>
+            <button id="resetFilterBtn" class="btn-primary">重置筛选</button>
+          </div>
+        </div>
+
+        <!-- ==================== MODULE 2: WEEKLY KANBAN BOARD ==================== -->
+        <div id="moduleBoard" class="hidden">
+          <div class="module-bar">
+            <span class="module-hint">4 步制片流：待派单 → 小说转剧本/优化 → 制作中（资产/分镜/跑片/剪辑）→ 已交付/待提审</span>
+            <div class="module-actions">
+              <button id="copyDispatchBtn" class="btn-primary-sm">复制派单发群</button>
+              <button id="resetDispatchBtn" class="btn-ghost-sm">重置派单</button>
+            </div>
+          </div>
+          <section class="kanban-board" id="kanbanBoard"></section>
+        </div>
+
+        <!-- ==================== MODULE 3: TEAM DISPATCH ==================== -->
+        <div id="moduleTeam" class="hidden">
+          <div class="module-bar">
+            <span class="module-hint">观山太保核心团队 5 人 · 跨业务线实时派单与交付追踪</span>
+            <div class="module-actions">
+              <button id="copyTeamDispatchBtn" class="btn-primary-sm">导出 5 人派单总表</button>
+            </div>
+          </div>
+          <section class="team-grid" id="teamGrid"></section>
+        </div>
+
+        <!-- ==================== MODULE 4: DELIVERY CENTER ==================== -->
+        <div id="moduleDelivery" class="hidden">
+          <section class="weekly-kpi-grid" id="deliveryKpiGrid"></section>
+
+          <div class="delivery-auth-bar" id="deliveryAuthBar"></div>
+
+          <!-- Inline Standard Delivery Submission Form -->
+          <section class="delivery-form-card hidden" id="deliveryFormCard">
+            <div class="delivery-form-head">
+              <div>
+                <h3 id="deliveryFormTitle">提交标准交付单</h3>
+                <span class="delivery-form-sub">按「上剧&amp;改剧群」标准格式填写，提交后实时同步全员，并可一键复制微信群报备文案</span>
+              </div>
+              <button type="button" id="closeDeliveryFormBtn" class="icon-close" aria-label="收起">✕</button>
+            </div>
+            <form id="deliveryForm" class="delivery-form">
+              <input type="hidden" id="dlvEditId" value="" />
+              <div class="form-grid delivery-grid">
+                <div class="form-field">
+                  <label>1. 制片人</label>
+                  <input id="dlvProducer" class="field-input" value="观山太保" required />
+                </div>
+                <div class="form-field">
+                  <label>2. 剧名 *</label>
+                  <input id="dlvTitle" class="field-input" list="studioTitleDatalist" required placeholder="例如：《凤鸣招亲》" />
+                  <datalist id="studioTitleDatalist"></datalist>
+                </div>
+                <div class="form-field">
+                  <label>3. 提交时间 *</label>
+                  <input id="dlvSubmitDate" class="field-input" required placeholder="例如：12月27日" />
+                </div>
+                <div class="form-field">
+                  <label>业务类型</label>
+                  <div class="pill-selector compact-pills" id="dlvBizPills">
+                    <button type="button" class="choice-pill active" data-dlv-biz="自有版权">自有版权</button>
+                    <button type="button" class="choice-pill" data-dlv-biz="外部版权">外部版权</button>
+                    <button type="button" class="choice-pill" data-dlv-biz="投测剧">投测剧</button>
+                    <button type="button" class="choice-pill" data-dlv-biz="海外剧">海外剧</button>
+                  </div>
+                </div>
+                <div class="form-field full">
+                  <label>4. 发布账号 / 平台</label>
+                  <input id="dlvPlatforms" class="field-input" value="抖音 / 视频号 / 拼多多 / 百家号 (全平台通用)" placeholder="例如：抖音 / 视频号 / 拼多多 / 百家号 (全平台通用)" />
+                </div>
+                <div class="form-field">
+                  <label>5-1. 总集数</label>
+                  <input id="dlvEpisodes" class="field-input" placeholder="例如：80集" />
+                </div>
+                <div class="form-field">
+                  <label>5-2. 类型 / 画幅</label>
+                  <input id="dlvFormat" class="field-input" value="通用 / 数字真人 (16:9横屏)" placeholder="例如：通用 / 数字真人 (16:9横屏)" />
+                </div>
+                <div class="form-field">
+                  <label>5-3. 总时长（自动算单分钟成本）</label>
+                  <input id="dlvDuration" class="field-input" placeholder="例如：92分39秒 或 68分钟" />
+                </div>
+                <div class="form-field">
+                  <label>5-4. 免费集数</label>
+                  <input id="dlvFreeEps" class="field-input" placeholder="例如：前8集免费" />
+                </div>
+                <div class="form-field full">
+                  <label>6. 版权备注（自有版权 / IP改编来源 / 版权中心申请状态）</label>
+                  <input id="dlvCopyright" class="field-input" placeholder="例如：自有版权！！ 或 改编自七猫《xxx》· 版权中心已申请" />
+                </div>
+                <div class="form-field">
+                  <label>7. 制作人员 *</label>
+                  <div class="pill-selector compact-pills" id="dlvMemberPills"></div>
+                </div>
+                <div class="form-field">
+                  <label>项目预算（¥ 元）</label>
+                  <input id="dlvBudget" class="field-input" type="number" step="0.01" min="0" placeholder="例如：1500" />
+                </div>
+                <div class="form-field">
+                  <label>实际花费（¥ 元）*</label>
+                  <input id="dlvActualCost" class="field-input" type="number" step="0.01" min="0" required placeholder="例如：1370.31" />
+                </div>
+                <div class="form-field">
+                  <label>提取码（选填）</label>
+                  <input id="dlvExtractCode" class="field-input" placeholder="例如：knrc" />
+                </div>
+                <div class="form-field full">
+                  <label>网盘 / 交付链接 *</label>
+                  <input id="dlvUrl" class="field-input" type="url" required placeholder="https://pan.baidu.com/s/... 或 抖音交付链接" />
+                </div>
+              </div>
+              <div class="modal-foot" style="margin-top:14px">
+                <button type="button" id="cancelDeliveryFormBtn" class="btn-ghost-sm">取消</button>
+                <button type="submit" class="btn-primary-sm">保存交付单并同步云端</button>
+              </div>
+            </form>
+          </section>
+
+          <div class="weekly-filter-bar">
+            <div class="track-tabs" id="deliveryMemberTabs"></div>
+            <div class="tag-scroll" id="deliveryBizTabs"></div>
+          </div>
+
+          <section class="delivery-list" id="deliveryList"></section>
+        </div>
+
+        <!-- ==================== MODULE 5: LAST WEEK PRODUCTION REVIEW ==================== -->
+        <div id="moduleWeekly" class="hidden">
+          <section class="weekly-kpi-grid" id="weeklyKpiGrid"></section>
+          <section class="weekly-member-grid" id="weeklyMemberGrid"></section>
+          <div class="weekly-filter-bar">
+            <div class="track-tabs" id="weeklyMemberTabs"></div>
+            <div class="tag-scroll" id="weeklyBucketTabs"></div>
+          </div>
+          <section class="ops-table-wrap">
+            <div class="ops-table-bar">
+              <span id="weeklyTableMeta">上周已完成作品明细（2026/12/21 — 12/26）</span>
+            </div>
+            <div class="table-scroll">
+              <table class="ops-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>制作人</th>
+                    <th>业务板块</th>
+                    <th>作品名称</th>
+                    <th>成片净时长</th>
+                    <th>合计花费</th>
+                    <th>单分钟成本</th>
+                  </tr>
+                </thead>
+                <tbody id="weeklyTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Detail & Reader Drawer -->
+  <div id="drawerOverlay" class="drawer-overlay hidden" aria-hidden="true"></div>
+  <aside id="detailDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-header">
+      <div class="drawer-tabs">
+        <button class="drawer-tab active" data-dtab="overview">IP 档案与派单</button>
+        <button class="drawer-tab" data-dtab="reader">在线试读文稿</button>
+      </div>
+      <button id="closeDrawerBtn" class="icon-close" aria-label="关闭">✕</button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody">
+      <div id="panelOverview" class="drawer-panel"></div>
+      <div id="panelReader" class="drawer-panel hidden">
+        <div class="reader-toolbar">
+          <div class="reader-meta" id="readerMeta">正在加载试读...</div>
+          <div class="reader-controls">
+            <button id="fontDown" class="font-btn">A-</button>
+            <button id="fontUp" class="font-btn">A+</button>
+          </div>
+        </div>
+        <article id="readerContent" class="reader-content"></article>
+      </div>
+    </div>
+
+    <div class="drawer-footer" id="drawerFooter"></div>
+  </aside>
+
+  <!-- Add New Project Modal -->
+  <div id="addModalOverlay" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+      <div class="modal-head">
+        <h3 id="addModalTitle">新增剧目 / 项目</h3>
+        <button id="closeAddModalBtn" class="icon-close" aria-label="关闭">✕</button>
+      </div>
+      <form id="addProjectForm" class="modal-form">
+        <div class="form-grid">
+          <div class="form-field full">
+            <label>剧名 / 项目名称 *</label>
+            <input id="fTitle" class="field-input" required placeholder="例如：《重生八零》 / 《海外霸总复仇测试版》" />
+          </div>
+          <div class="form-field">
+            <label>所属业务线</label>
+            <select id="fBizLine" class="field-select">
+              <option value="external_ip">外部版权 IP</option>
+              <option value="owned_ip">自有原创 IP</option>
+              <option value="ad_test">投测剧</option>
+              <option value="overseas">海外剧</option>
+            </select>
+          </div>
+          <div class="form-field" id="fIpSourceWrap">
+            <label>版权来源</label>
+            <select id="fIpSource" class="field-select">
+              <option value="七猫">七猫 IP</option>
+              <option value="阅文">阅文 IP</option>
+              <option value="番茄">番茄 IP</option>
+              <option value="其他">其他来源</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>制作形态</label>
+            <select id="fFormat" class="field-select">
+              <option value="family">AI 仿真人 · 家长里短/反杀</option>
+              <option value="era">AI 仿真人 · 年代空间/打猎</option>
+              <option value="3d">3D 漫剧 · 历史/玄幻</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>负责人</label>
+            <select id="fAssignee" class="field-select"></select>
+          </div>
+          <div class="form-field">
+            <label>当前阶段</label>
+            <select id="fStage" class="field-select"></select>
+          </div>
+          <div class="form-field">
+            <label>体量标注</label>
+            <input id="fWords" class="field-input" placeholder="如：80万字 或 60集" />
+          </div>
+          <div class="form-field full">
+            <label>交付 / 交互链接</label>
+            <input id="fDeliveryUrl" class="field-input" type="url" placeholder="https://..." />
+          </div>
+          <div class="form-field full">
+            <label>一句话卖点 / 备注</label>
+            <input id="fPitch" class="field-input" placeholder="核心卖点、投测目标或出海语种..." />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" id="cancelAddBtn" class="btn-ghost-sm">取消</button>
+          <button type="submit" class="btn-primary-sm">保存并同步全员</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Visual Drama Assignment Picker Modal (Zero Native Select!) -->
+  <div id="assignModalOverlay" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-card modal-assign" role="dialog" aria-modal="true" aria-labelledby="assignModalTitle">
+      <div class="modal-head">
+        <div class="assign-modal-heading">
+          <div id="assignModalAvatar" class="avatar sm"></div>
+          <div>
+            <h3 id="assignModalTitle">指派剧目</h3>
+            <span class="assign-modal-sub">点击任意剧目即可实时派单或取消指派</span>
+          </div>
+        </div>
+        <button id="closeAssignModalBtn" class="icon-close" aria-label="关闭">✕</button>
+      </div>
+      <div id="assignModalList" class="assign-picker-list"></div>
+      <div class="modal-foot" style="padding:14px 20px;margin:0">
+        <button type="button" id="doneAssignModalBtn" class="btn-primary-sm">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team Member Login Modal -->
+  <div id="loginModalOverlay" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-card modal-login" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="loginModalTitle">观山太保 · 成员登录</h3>
+          <span class="assign-modal-sub">登录后自动绑定本人身份，可在交付面板提交与更新作品</span>
+        </div>
+        <button id="closeLoginModalBtn" class="icon-close" aria-label="关闭">✕</button>
+      </div>
+      <form id="loginForm" class="modal-form">
+        <div class="form-field full" style="margin-bottom:14px">
+          <label>选择成员账号</label>
+          <div id="loginAccountGrid" class="login-account-grid"></div>
+        </div>
+        <div class="form-field full">
+          <label>登录密码</label>
+          <input id="loginPasswordInput" class="field-input" type="password" autocomplete="current-password" required placeholder="请输入成员登录密码..." />
+          <div id="loginErrorMsg" class="login-error hidden">密码不正确，请重新输入</div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" id="cancelLoginBtn" class="btn-ghost-sm">取消</button>
+          <button type="submit" class="btn-primary-sm">确认登录</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./owned_ip_catalog.js"></script>
+  <script src="./ad_test_catalog.js"></script>
+  <script src="./weekly_report_data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
