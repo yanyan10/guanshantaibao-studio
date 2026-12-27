@@ -300,7 +300,7 @@ body {
 .seg-btn.active { background: var(--bg-surface-solid); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
 
 /* Workspace Content */
-.workspace-content { padding: 12px 32px 72px; max-width: 1360px; }
+.workspace-content { padding: 12px 32px 72px; width: 100%; }
 
 /* Airy Pill Filter Strip */
 .compact-filter-bar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
