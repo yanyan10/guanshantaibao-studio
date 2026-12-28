@@ -82,5 +82,33 @@
         "pitch":  "自有原创下沉反转长剧成品剧本，强身份反差与婚礼现场高能反转，已指派郭学睿制作。",
         "complianceLevel":  "safe",
         "complianceText":  "自有原创版权成品剧本，已指派郭学睿制作，支持在线试读与一键下载 .md 完整剧本。"
+    },
+    {
+        "id":  "G04",
+        "rank":  54,
+        "bizLine":  "owned_ip",
+        "ipSource":  "",
+        "isCustom":  false,
+        "title":  "《向阳新途》80集完整剧本",
+        "track":  "family",
+        "trackLabel":  "自有版权 · 离婚逆袭大女主",
+        "tags":  [
+                     "自有版权",
+                     "产房离婚",
+                     "家长里短"
+                 ],
+        "author":  "观山太保自有版权",
+        "source":  "自有长剧剧本 · 80集过审无敏版",
+        "words":  5.3,
+        "wordsLabel":  "80集 · 5.3万字",
+        "level":  "自有版权",
+        "share":  "100%自有",
+        "collab":  "潘继翔制作",
+        "poster":  "./posters/02.jpg",
+        "docxPath":  "./scripts/G04.docx",
+        "docxName":  "向阳新途_80集完整标准拍摄总剧本.docx",
+        "pitch":  "林清禾离婚五天后被前夫年薪十二万返聘当保姆，白月光进门将她解雇、亲生儿子也嫌弃她；她果断飞京海重逢暗恋十二年的陆氏继承人陆沉舟，凭设计天赋夺“金澜奖”与十二亿地标大单、创立“禾光”集团，手撕渣夫小三彻底逆袭。",
+        "complianceLevel":  "safe",
+        "complianceText":  "自有原创版权 80 集标准拍摄总剧本（过审无敏版），已指派潘继翔制作，支持在线试读与一键下载 Word 完整剧本。"
     }
 ];
