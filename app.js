@@ -944,7 +944,7 @@
   }
 
   function renderTeam() {
-    const scoped = getBizScopedProjects();
+    const scoped = getAllProjects();
     const bizOrder = BIZ_LINES.filter((b) => b.id !== "all");
     teamGrid.innerHTML = TEAM.map((m) => {
       const myBooks = scoped.filter((i) => getDispatch(i.id).assignee === m.name);
